@@ -1,0 +1,783 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Le Croquis au Fusain du Port — estompe, mesure, fixe</title>
+<meta name="description" content="Au crépuscule, le port se dessine en trois traits. Estompe, mesure et fixe le fusain avant que la brume n'efface tout.">
+<meta property="og:title" content="Le Croquis au Fusain du Port">
+<meta property="og:description" content="Trois traits au fusain par port. Mesure l'angle, estompe le trait, fixe avant la brume.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://random.plagnito.com/a/charcoal-harbor-sketch/">
+<meta name="theme-color" content="#1e293b">
+<link rel="canonical" href="https://random.plagnito.com/a/charcoal-harbor-sketch/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9C%8F%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<meta name="robots" content="noindex">
+<style>
+  :root{--ink:#0f172a;--paper:#f5f1e8;--paper2:#ede8dc;--muted:#64748b;--line:#334155;--ac:#1e293b;--ac2:#475569;--gold:#c9a86a;--brume:#94a3b8}
+  *{box-sizing:border-box} html,body{height:100%}
+  body{margin:0;background:linear-gradient(180deg,#1e293b 0%,#0f172a 55%,#020617 100%);color:#e2e8f0;font-family: ui-sans-system,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;overflow-x:hidden}
+  header{max-width:980px;margin:14px auto 8px;padding:10px 12px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:linear-gradient(180deg,#1e293bcc,#0f172acc);border:1px solid #334155;border-radius:16px;box-shadow:0 8px 24px #0005;backdrop-filter: blur(6px)}
+  .brand{display:flex;align-items:center;gap:10px;min-width:0}
+  .brand .emoji{font-size:26px;filter:drop-shadow(0 2px 6px #0006)}
+  .brand h1{margin:0;font-size:17px;color:#f8fafc;white-space:nowrap}
+  .brand p{margin:0;color:#94a3b8;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  @media(max-width:680px){.brand p{display:none}.brand h1{font-size:14px}}
+  .meta{flex:1;min-width:200px;max-width:380px}
+  .meta .title{font-size:12px;color:#cbd5e1;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+  .meta .sub{font-size:11px;color:#94a3b8;margin-top:1px;min-height:13px}
+  .prog{height:9px;background:#0f172a;border:1px solid #334155;border-radius:999px;overflow:hidden;margin-top:7px;position:relative}
+  .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#334155,#475569 45%,#94a3b8);transition:width .4s cubic-bezier(.22,.8,.3,1)}
+  .prog span{position:absolute;inset:0;display:grid;place-items:center;font-size:10px;color:#e2e8f0;font-weight:800}
+  .actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+  .btn{appearance:none;border:1px solid #334155;background:linear-gradient(180deg,#1e293b,#0f172a);color:#e2e8f0;padding:7px 11px;border-radius:999px;font-size:12px;font-weight:700;cursor:pointer;transition:.15s;user-select:none}
+  .btn:hover{transform:translateY(-1px);border-color:#475569;box-shadow:0 6px 14px #0003}
+  .btn.primary{background:linear-gradient(180deg,#f5f1e8,#ede8dc);color:#0f172a;border-color:#e2d9c7;box-shadow:0 6px 16px #0003}
+  .btn.primary:hover{border-color:#c9a86a}
+  .btn.ghost{background:transparent}
+  .btn.small{padding:5px 9px;font-size:11px}
+  .btn:focus-visible{outline:2px solid #94a3b8;outline-offset:2px}
+  #wrap{max-width:980px;margin:0 auto;padding:0 12px 16px}
+  #board{background:linear-gradient(180deg,#1e293b 0%,#0f172a 100%);border:1px solid #334155;border-radius:16px;overflow:hidden;box-shadow:0 16px 36px #0005;position:relative}
+  #canvasWrap{position:relative;aspect-ratio:900/580;max-height:min(64vh,620px);background:#ede8dc}
+  canvas{width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}
+  canvas.grabbing{cursor:grabbing}
+  @media(max-width:640px){#canvasWrap{aspect-ratio:4/3.2}}
+  #overlay{position:absolute;inset:0;display:grid;place-items:center;padding:16px;pointer-events:none}
+  .card{pointer-events:auto;background:linear-gradient(180deg,#f5f1eef2,#ede8dcf2);border:1px solid #e2d9c7;border-radius:16px;padding:16px 14px;max-width:560px;width:100%;box-shadow:0 18px 44px #0006;backdrop-filter: blur(8px);text-align:center;animation:pop .36s cubic-bezier(.22,.8,.3,1);color:#1e293b}
+  @keyframes pop{from{opacity:0;transform:translateY(8px) scale(.98)} to{opacity:1;transform:none}}
+  .card h2{margin:2px 0 6px;font-size:20px;color:#0f172a}
+  .card p{margin:0;color:#334155;line-height:1.5;font-size:13px}
+  .card .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+  .hint{font-size:11px;color:#64748b;margin-top:8px}
+  .badge{display:inline-flex;align-items:center;gap:6px;padding:3px 8px;border-radius:999px;background:#1e293b;border:1px solid #334155;color:#e2e8f0;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+  .card .badge{background:#1e293b;color:#f5f1e8}
+  #hud{position:absolute;left:8px;right:8px;top:8px;display:flex;justify-content:space-between;gap:8px;pointer-events:none;font-size:11px;z-index:2}
+  #hud .chip{pointer-events:auto;background:#f5f1eedd;border:1px solid #e2d9c7;border-radius:999px;padding:5px 9px;display:flex;align-items:center;gap:7px;box-shadow:0 4px 12px #0002;backdrop-filter: blur(4px);color:#1e293b}
+  #hud .chip b{color:#0f172a}
+  #hud .chip.dark{background:#0f172add;color:#e2e8f0;border-color:#334155}
+  #hud .chip.dark b{color:#f5f1e8}
+  #traitBar{position:absolute;left:8px;right:8px;bottom:8px;display:flex;gap:6px;justify-content:center;pointer-events:none;z-index:2}
+  #traitBar .tchip{background:#f5f1eedd;border:1px solid #e2d9c7;border-radius:999px;padding:4px 8px;font-size:11px;display:flex;align-items:center;gap:6px;box-shadow:0 4px 12px #0001;color:#1e293b}
+  #traitBar .tchip .dot{width:9px;height:9px;border-radius:50%;background:#cbd5e1;border:1px solid #94a3b8}
+  #traitBar .tchip.done .dot{background:#1e293b;border-color:#0f172a}
+  #traitBar .tchip.active{border-color:#1e293b;box-shadow:0 0 0 2px #1e293b22}
+  #herbier{position:fixed;inset:0;background:#0f172a66;backdrop-filter: blur(7px);display:none;place-items:center;padding:14px;z-index:20}
+  #herbier.open{display:grid}
+  .sheet{background:linear-gradient(180deg,#f5f1e8,#ede8dc);border:1px solid #e2d9c7;border-radius:16px;max-width:720px;width:100%;max-height:88vh;overflow:auto;box-shadow:0 22px 54px #0006;animation:pop .26s ease;color:#1e293b}
+  .sheet header{margin:0;padding:12px 14px;border:none;border-bottom:1px solid #e2d9c7;background:transparent;box-shadow:none;border-radius:0}
+  .sheet header h3{margin:0;font-size:15px;color:#0f172a}
+  .grid{display:grid;grid-template-columns: repeat(auto-fill,minmax(200px,1fr));gap:10px;padding:12px}
+  .tile{background:#f5f1e8;border:1px solid #e2d9c7;border-radius:12px;padding:10px;text-align:left;transition:.2s}
+  .tile.done{border-color:#1e293b;box-shadow:0 6px 16px #0001;background:linear-gradient(180deg,#f5f1e8,#ede8dc)}
+  .tile .thumb{height:72px;border-radius:8px;background:linear-gradient(180deg,#f5f1e8,#ede8dc);border:1px solid #e2d9c7;display:grid;place-items:center;overflow:hidden;position:relative;color:#334155}
+  .tile h4{margin:7px 0 2px;font-size:13px;color:#0f172a}
+  .tile p{margin:0;color:#64748b;font-size:11px;line-height:1.35}
+  .tile .tag{font-size:10px;color:#475569;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+  footer{max-width:980px;margin:8px auto 14px;padding:0 12px;color:#94a3b8;font-size:10px;display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between}
+  footer kbd{border:1px solid #334155;background:#1e293b;border-bottom-width:2px;padding:1px 5px;border-radius:6px;font-size:10px;color:#e2e8f0}
+  .toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%) translateY(12px);background:#1e293b;border:1px solid #334155;color:#f5f1e8;padding:7px 11px;border-radius:999px;font-size:11px;opacity:0;pointer-events:none;transition:.28s;z-index:50;box-shadow:0 10px 22px #0004}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  @media (prefers-reduced-motion: reduce){ *{animation:none !important;transition:none !important} }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="emoji" aria-hidden="true">✏️</div>
+    <div>
+      <h1>Le Croquis au Fusain du Port</h1>
+      <p>Fusain — mesure — brume</p>
+    </div>
+  </div>
+  <div class="meta">
+    <div class="title" id="titleEl">Port — 0/5 croquis</div>
+    <div class="sub" id="subEl">Trois traits par port — estompe, mesure, fixe</div>
+    <div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="progBar"></i><span id="progText">0%</span></div>
+  </div>
+  <div class="actions">
+    <button class="btn small" id="btnHerbier" aria-label="Collection (H)">Collection <span id="herbCount" style="opacity:.7">(0/5)</span></button>
+    <button class="btn small ghost" id="btnHelp" aria-label="Aide">?</button>
+    <button class="btn small ghost" id="btnMute" aria-label="Son">🔊</button>
+    <button class="btn small ghost" id="btnReset" aria-label="Recommencer">↺</button>
+  </div>
+</header>
+
+<div id="wrap">
+  <div id="board">
+    <div id="canvasWrap">
+      <canvas id="c" width="900" height="580" aria-label="Port au fusain — trace les trois traits"></canvas>
+      <div id="hud" aria-hidden="true">
+        <div class="chip">Croquis <b id="scoreEl">0</b> <span style="opacity:.6">/5</span></div>
+        <div class="chip dark" id="brumeChip">🌫️ brume 0%</div>
+        <div class="chip"><span id="levelEl">Port 1/5</span> · <span id="tryEl">0 traits</span></div>
+      </div>
+      <div id="traitBar" aria-hidden="true">
+        <div class="tchip" id="t0"><span class="dot"></span> trait 1</div>
+        <div class="tchip" id="t1"><span class="dot"></span> trait 2</div>
+        <div class="tchip" id="t2"><span class="dot"></span> trait 3</div>
+      </div>
+      <div id="overlay" aria-live="polite"></div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div>
+    <kbd>Souris / doigt</kbd> tracer (estompe) &nbsp; <kbd>Angle</kbd> affiché (mesure) &nbsp; <kbd>Relâcher</kbd> fixer &nbsp; <kbd>R</kbd> effacer &nbsp; <kbd>H</kbd> collection &nbsp; <kbd>1-5</kbd> port &nbsp; <kbd>M</kbd> son
+  </div>
+  <div style="opacity:.7">Sauvegarde auto · <span id="saveInfo">mémoire locale</span> · <span id="capInfo"></span></div>
+</footer>
+
+<div id="herbier" aria-hidden="true">
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="Collection">
+    <header>
+      <div>
+        <h3>Collection — cinq ports</h3>
+        <div style="color:#64748b;font-size:11px">Chaque port demande trois traits justes. La brume monte si tu tardes.</div>
+      </div>
+      <button class="btn small" id="btnCloseHerbier">Fermer</button>
+    </header>
+    <div class="grid" id="herbGrid"></div>
+    <div style="padding:0 12px 12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      <button class="btn small ghost" id="btnExport">Copier sauvegarde</button>
+      <button class="btn small ghost" id="btnClear">Effacer progression</button>
+      <span id="lbInfo" style="font-size:11px;color:#64748b"></span>
+      <span style="margin-left:auto;font-size:11px;color:#64748b"><kbd>Échap</kbd> fermer</span>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+'use strict';
+const $=s=>document.getElementById(s);
+const c=$('c'), g=c.getContext('2d');
+const overlay=$('overlay'), toastEl=$('toast');
+const progBar=$('progBar'), progText=$('progText'), titleEl=$('titleEl'), subEl=$('subEl');
+const scoreEl=$('scoreEl'), levelEl=$('levelEl'), tryEl=$('tryEl'), brumeChip=$('brumeChip');
+const saveInfo=$('saveInfo'), capInfo=$('capInfo'), herbCount=$('herbCount');
+
+let toastT=null; function toast(m,ms=2200){ toastEl.textContent=m; toastEl.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=> toastEl.classList.remove('show'), ms); }
+
+// Atlas
+let atlas=null, caps={progression:false, identite:false, classement:false, memoire:true};
+function readAtlas(){ try{ if(window.atlasJeu){ atlas=window.atlasJeu; caps=atlas.capacites||caps; return true; } }catch{} return false; }
+readAtlas(); let atlasTries=0; const atlasTimer=setInterval(()=>{ if(readAtlas()){ refreshCap(); clearInterval(atlasTimer);} else if(++atlasTries>20) clearInterval(atlasTimer); },130);
+window.addEventListener('message', e=>{ if(e&&e.data&&(e.data.type==='atlasJeu:ready'||e.data.atlasJeu)){ readAtlas(); refreshCap(); } });
+function refreshCap(){
+  const hp=!!caps.progression, hc=!!caps.classement, hi=!!caps.identite;
+  capInfo.textContent = hp?'progression · compte':'mémoire locale';
+  if(hc) capInfo.textContent+=' · classement';
+  if(hi && atlas && atlas.identite && atlas.identite.pseudo) capInfo.textContent+=' · '+atlas.identite.pseudo;
+  if(hp) saveInfo.textContent='progression · compte Atlas';
+  const lb=$('lbInfo'); if(lb) lb.textContent = hc ? 'Classement actif — envoi à chaque croquis.' : 'Progression locale.';
+}
+refreshCap();
+
+// Save
+const LS_KEY='charcoal-harbor-sketch-v1';
+function defaultSave(){ return { levels:[0,0,0,0,0], bestScores:[0,0,0,0,0], seenIntro:false, tries:0 }; }
+function loadSave(){
+  try{ if(atlas && typeof atlas.charger==='function'){ const d=atlas.charger(); if(d && typeof d==='object' && Object.keys(d).length) return {...defaultSave(), ...d}; } }catch{}
+  try{ const raw=localStorage.getItem(LS_KEY); if(raw) return {...defaultSave(), ...JSON.parse(raw)}; }catch{}
+  return defaultSave();
+}
+function saveSave(s){ try{ localStorage.setItem(LS_KEY, JSON.stringify(s)); }catch{} try{ if(atlas && typeof atlas.sauver==='function') atlas.sauver(s); }catch{} }
+let SAVE=loadSave();
+if(readAtlas()){ try{ const d=atlas.charger(); if(d && Array.isArray(d.levels)) SAVE={...SAVE,...d}; }catch{} }
+
+// Audio
+let AC=null, muted=false;
+try{ if(localStorage.getItem('charcoal-mute')==='1') muted=true; }catch{}
+function ensureAC(){ if(AC) return; try{ AC=new (window.AudioContext||window.webkitAudioContext)(); }catch{} }
+function tone(f,dur=0.13,type='sine',gain=0.09,when=0){ if(muted||!AC) return; const o=AC.createOscillator(), gg=AC.createGain(); o.type=type; o.frequency.value=f; gg.gain.value=gain; o.connect(gg).connect(AC.destination); const t=AC.currentTime+when; gg.gain.setValueAtTime(gain,t); gg.gain.exponentialRampToValueAtTime(0.0001,t+dur); o.start(t); o.stop(t+dur+0.02); }
+function sfxStroke(){ ensureAC(); if(!AC||muted) return; const n=AC.createBuffer(1, AC.sampleRate*0.09, AC.sampleRate); const d=n.getChannelData(0); for(let i=0;i<d.length;i++) d[i]=(Math.random()*2-1)*0.18*Math.pow(1-i/d.length,2); const s=AC.createBufferSource(); s.buffer=n; const f=AC.createBiquadFilter(); f.type='bandpass'; f.frequency.value=1800; const gg=AC.createGain(); gg.gain.value=0.10; s.connect(f).connect(gg).connect(AC.destination); s.start(); }
+function sfxFix(){ ensureAC(); tone(320,0.12,'triangle',0.07); tone(480,0.12,'sine',0.05,0.05); }
+function sfxGood(){ ensureAC(); [0,4,7,12].forEach((st,j)=> tone(260*Math.pow(2,st/12),0.22,'sine',0.09, j*0.07)); }
+function sfxBad(){ ensureAC(); tone(150,0.18,'square',0.06); }
+function sfxBrume(){ ensureAC(); if(!AC||muted) return; const o=AC.createOscillator(), gg=AC.createGain(); o.type='sine'; o.frequency.value=58; gg.gain.value=0.04; const f=AC.createBiquadFilter(); f.type='lowpass'; f.frequency.value=420; o.connect(f).connect(gg).connect(AC.destination); o.start(); gg.gain.exponentialRampToValueAtTime(0.0001, AC.currentTime+1.1); o.stop(AC.currentTime+1.12); }
+if(muted) $('btnMute').textContent='🔇';
+
+// Ports — 5 ports, 3 traits par port
+const PORTS = [
+  {id:'aube', name:"Jetée de l'aube", desc:"Un quai, un mât droit, une diagonale de grue.", traits:[
+    {x1:96,y1:412,x2:804,y2:412, label:"quai"},
+    {x1:268,y1:412,x2:268,y2:168, label:"mât"},
+    {x1:398,y1:352,x2:564,y2:188, label:"flèche"}
+  ]},
+  {id:'phare', name:"Phare du chenal", desc:"Le fanal — verticale, lampion, assise.", traits:[
+    {x1:432,y1:468,x2:432,y2:148, label:"fût"},
+    {x1:382,y1:182,x2:482,y2:182, label:"lanterne"},
+    {x1:286,y1:468,x2:578,y2:468, label:"quai bas"}
+  ]},
+  {id:'grues', name:"Grues du bassin", desc:"Deux grues se croisent dans la brume.", traits:[
+    {x1:312,y1:388,x2:518,y2:122, label:"grande flèche"},
+    {x1:518,y1:122,x2:518,y2:332, label:"câble"},
+    {x1:88,y1:432,x2:812,y2:432, label:"long quai"}
+  ]},
+  {id:'brume', name:"Quais de brume", desc:"Digue brisée, mât penché, potence.", traits:[
+    {x1:142,y1:408,x2:338,y2:308, label:"digue"},
+    {x1:482,y1:432,x2:522,y2:162, label:"mât penché"},
+    {x1:598,y1:368,x2:754,y2:218, label:"potence"}
+  ]},
+  {id:'crepuscule', name:"Crépuscule complet", desc:"L'horizon, la jetée en perspective, la dernière grue.", traits:[
+    {x1:82,y1:368,x2:818,y2:368, label:"horizon"},
+    {x1:204,y1:432,x2:384,y2:348, label:"jetée"},
+    {x1:502,y1:412,x2:702,y2:142, label:"dernière grue"}
+  ]}
+];
+
+let W=900,H=580, DPR=Math.min(2, window.devicePixelRatio||1);
+let port = Math.min(5, Math.max(1, (SAVE.levels.findIndex(v=>v===0)+1)||1));
+if(SAVE.levels.every(v=>v===1)) port=5;
+let curTrait=0; // 0..3 (3 = done)
+let playerTraits=[]; // array of {x1,y1,x2,y2, score, angleErr}
+let drawing=false, startPt=null, curPt=null;
+let paused=false, finishedPort=false;
+let brume=0, brumeT=0, lastT=0;
+let estompeParticles=[]; // {x,y,a,life}
+let bursts=[];
+let totalTries=SAVE.tries||0;
+let dragScorePreview=null;
+
+function currentPort(){ return PORTS[port-1]; }
+function computeTraitScore(target, player){
+  const tdx=target.x2-target.x1, tdy=target.y2-target.y1;
+  const pdx=player.x2-player.x1, pdy=player.y2-player.y1;
+  const tLen=Math.hypot(tdx,tdy)||1, pLen=Math.hypot(pdx,pdy)||1;
+  const tAng=Math.atan2(tdy,tdx), pAng=Math.atan2(pdy,pdx);
+  let angDiff=Math.abs(tAng-pAng); angDiff=Math.atan2(Math.sin(angDiff), Math.cos(angDiff)); angDiff=Math.abs(angDiff)*180/Math.PI;
+  if(angDiff>90) angDiff=180-angDiff; // line directionless? but keep orientation: traits have direction, keep as is for scoring but allow 180 flip as 0 for horizontal? No - keep orientation: quai left->right is 0 deg, reverse would be 180 diff -> bad. But we allow both dirs? For charcoal sketch, direction shouldn't matter much. Let's allow 180 sym: if angDiff>90, angDiff=180-angDiff
+  const angleErrNorm=Math.min(1, angDiff/32); // 32 deg = 0 score for angle part
+  const lenErr=Math.abs(pLen-tLen)/tLen;
+  const lenErrNorm=Math.min(1, lenErr/0.55);
+  const tMidX=(target.x1+target.x2)/2, tMidY=(target.y1+target.y2)/2;
+  const pMidX=(player.x1+player.x2)/2, pMidY=(player.y1+player.y2)/2;
+  const posErr=Math.hypot(pMidX-tMidX, pMidY-tMidY)/120;
+  const posErrNorm=Math.min(1, posErr);
+  const score=100*(1 - (angleErrNorm*0.50 + lenErrNorm*0.28 + posErrNorm*0.22));
+  return {score: Math.max(0, Math.round(score)), angDiff: Math.round(angDiff), lenErr: Math.round(lenErr*100), posErr: Math.round(posErr*100)};
+}
+
+function updateHeader(){
+  const done=SAVE.levels.filter(v=>v===1).length;
+  titleEl.textContent=`Port — ${done}/5 croquis`;
+  subEl.textContent=currentPort().name + ' · ' + currentPort().desc;
+  progBar.style.width=(done/5*100).toFixed(1)+'%'; progText.textContent=Math.round(done/5*100)+'%';
+  progBar.parentElement.setAttribute('aria-valuenow', String(Math.round(done/5*100)));
+  scoreEl.textContent=String(done); levelEl.textContent=`Port ${port}/5`; tryEl.textContent=`${playerTraits.length}/3 traits`;
+  herbCount.textContent=`(${done}/5)`;
+  brumeChip.textContent=`🌫️ brume ${Math.round(brume*100)}%`;
+  if(brume>0.55) brumeChip.style.background='#0f172a'; else brumeChip.style.background='#f5f1ee';
+  if(brume>0.55) brumeChip.style.color='#e2e8f0'; else brumeChip.style.color='#1e293b';
+  // trait bar
+  for(let i=0;i<3;i++){
+    const el=$('t'+i);
+    el.classList.toggle('done', i < playerTraits.length);
+    el.classList.toggle('active', i===curTrait && !finishedPort);
+    if(i < playerTraits.length) el.innerHTML=`<span class="dot"></span> trait ${i+1} · ${playerTraits[i].score}%`;
+    else if(i===curTrait) el.innerHTML=`<span class="dot"></span> trait ${i+1} — trace`;
+    else el.innerHTML=`<span class="dot"></span> trait ${i+1}`;
+  }
+}
+
+function resetPortState(){
+  playerTraits=[];
+  curTrait=0;
+  drawing=false; startPt=null; curPt=null; dragScorePreview=null;
+  brume=0; brumeT=0; finishedPort=false; paused=false; bursts=[]; estompeParticles=[];
+  hideOverlay();
+  updateHeader();
+  if(!SAVE.seenIntro && port===1) showIntro();
+}
+
+function nextPort(){ if(port<5){ port++; resetPortState(); } else { showFinal(); } }
+
+function getPos(e){
+  const rect=c.getBoundingClientRect(); const sx=c.width/rect.width, sy=c.height/rect.height;
+  const cx=e.touches? e.touches[0].clientX : e.clientX, cy=e.touches? e.touches[0].clientY : e.clientY;
+  return {x:(cx-rect.left)*sx/DPR, y:(cy-rect.top)*sy/DPR};
+}
+
+// Input
+c.addEventListener('mousedown', e=>{
+  if(finishedPort||paused) return;
+  e.preventDefault(); ensureAC(); if(AC && AC.state==='suspended') AC.resume();
+  if(curTrait>=3) return;
+  const p=getPos(e);
+  // must start inside paper area slightly inset
+  if(p.y<62||p.y>H-16||p.x<16||p.x>W-16) return;
+  drawing=true; startPt={x:p.x,y:p.y}; curPt={x:p.x,y:p.y};
+  c.classList.add('grabbing');
+});
+c.addEventListener('mousemove', e=>{
+  const p=getPos(e);
+  if(drawing && startPt){
+    curPt={x:p.x,y:p.y};
+    // estompe particles along line
+    const dx=curPt.x-startPt.x, dy=curPt.y-startPt.y;
+    const len=Math.hypot(dx,dy);
+    if(len>4){
+      const steps=Math.floor(len/10);
+      for(let i=0;i<1;i++){
+        const tt=Math.random();
+        const x=startPt.x+dx*tt + (Math.random()-0.5)*3;
+        const y=startPt.y+dy*tt + (Math.random()-0.5)*3;
+        estompeParticles.push({x,y,a:0.55,life:1,r:1.2+Math.random()*1.4});
+      }
+    }
+    // preview score
+    const tgt=currentPort().traits[curTrait];
+    if(tgt){
+      const preview={x1:startPt.x,y1:startPt.y,x2:curPt.x,y2:curPt.y};
+      const cs=computeTraitScore(tgt, preview);
+      dragScorePreview=cs;
+    }
+  } else {
+    // hover cursor hint
+  }
+});
+function endDraw(e){
+  if(!drawing||!startPt||!curPt) { drawing=false; c.classList.remove('grabbing'); return; }
+  drawing=false; c.classList.remove('grabbing');
+  const dx=curPt.x-startPt.x, dy=curPt.y-startPt.y;
+  const len=Math.hypot(dx,dy);
+  if(len<18){
+    toast('Trait trop court — étire le fusain');
+    dragScorePreview=null;
+    return;
+  }
+  // fixe trait
+  const tgt=currentPort().traits[curTrait];
+  const player={x1:startPt.x,y1:startPt.y,x2:curPt.x,y2:curPt.y};
+  const res=computeTraitScore(tgt, player);
+  player.score=res.score; player.angDiff=res.angDiff;
+  playerTraits.push(player);
+  totalTries++; SAVE.tries=totalTries; saveSave(SAVE);
+  sfxFix(); sfxStroke();
+  // charcoal puff at ends
+  for(let i=0;i<6;i++) estompeParticles.push({x:player.x1+(Math.random()-0.5)*6,y:player.y1+(Math.random()-0.5)*6,a:0.45,life:1,r:1.6});
+  for(let i=0;i<6;i++) estompeParticles.push({x:player.x2+(Math.random()-0.5)*6,y:player.y2+(Math.random()-0.5)*6,a:0.45,life:1,r:1.6});
+  if(res.score>=72) toast(`Fixé — ${res.score}% · angle ${res.angDiff}° ✦`);
+  else if(res.score>=52) toast(`Fixé — ${res.score}% · angle ${res.angDiff}°`);
+  else { toast(`Fixé — ${res.score}% · écart ${res.angDiff}° — estompe encore`); sfxBad(); }
+  curTrait++;
+  dragScorePreview=null;
+  updateHeader();
+  if(curTrait>=3){
+    finishedPort=true;
+    setTimeout(evaluatePort, 420);
+  }
+  startPt=null; curPt=null;
+}
+c.addEventListener('mouseup', endDraw);
+c.addEventListener('mouseleave', ()=>{ if(drawing) endDraw(); });
+c.addEventListener('touchstart', e=>{ const p=getPos(e); if(curTrait<3 && !finishedPort && !paused){ e.preventDefault(); c.dispatchEvent(new MouseEvent('mousedown',{clientX:e.touches[0].clientX, clientY:e.touches[0].clientY})); } }, {passive:false});
+c.addEventListener('touchmove', e=>{ if(drawing){ e.preventDefault(); const t=e.touches[0]; c.dispatchEvent(new MouseEvent('mousemove',{clientX:t.clientX, clientY:t.clientY})); } }, {passive:false});
+c.addEventListener('touchend', e=>{ if(drawing){ e.preventDefault(); endDraw(e); } });
+window.addEventListener('keydown', e=>{
+  const k=e.key.toLowerCase();
+  if(k==='r'){ if(playerTraits.length>0 && !finishedPort){ playerTraits.pop(); curTrait=Math.max(0,curTrait-1); toast('Dernier trait effacé'); updateHeader(); } else { resetPortState(); toast('Port recommencé'); } }
+  if(k==='m'){ toggleMute(); }
+  if(k==='h'){ toggleHerbier(); }
+  if(k===' '){ e.preventDefault(); if(drawing && startPt && curPt) endDraw(); }
+  if(k>='1'&&k<='5'){ port=parseInt(k,10); resetPortState(); }
+  if(k==='escape' && $('herbier').classList.contains('open')) closeHerbier();
+  if(k==='escape' && overlay.innerHTML!==''){ hideOverlay(); paused=false; }
+});
+
+function evaluatePort(){
+  const avg=Math.round(playerTraits.reduce((s,t)=>s+t.score,0)/3);
+  const bestPrev=SAVE.bestScores[port-1]||0;
+  SAVE.bestScores[port-1]=Math.max(bestPrev, avg);
+  const validated = avg>=52;
+  if(validated) SAVE.levels[port-1]=1;
+  saveSave(SAVE);
+  const totalDone=SAVE.levels.filter(v=>v===1).length;
+  const totalScore=SAVE.bestScores.reduce((a,b)=>a+b,0);
+  if(caps.classement && atlas && typeof atlas.soumettreScore==='function'){
+    const sc = validated? totalScore : totalScore;
+    atlas.soumettreScore(sc, `port ${port} — ${currentPort().name} ${avg}%`).then(()=> toast('Score au classement ✏️')).catch(()=>{});
+  }
+  showPortResult(avg, validated);
+}
+
+function update(dt){
+  if(paused) return;
+  // brume progression: 72s to max
+  brumeT+=dt*1000;
+  const targetBrume=Math.min(0.70, brumeT/72000);
+  brume += (targetBrume - brume)*0.02;
+  if(Math.random()<0.006 && brume>0.35) sfxBrume();
+  // particles
+  for(let i=estompeParticles.length-1;i>=0;i--){
+    const p=estompeParticles[i]; p.life-=dt*1.4; p.a*=0.985; if(p.life<=0) estompeParticles.splice(i,1);
+  }
+  for(let i=bursts.length-1;i>=0;i--){ const b=bursts[i]; b.x+=b.vx; b.y+=b.vy; b.vy+=0.07; b.life-=dt*2.2; if(b.life<=0) bursts.splice(i,1); }
+}
+
+function draw(){
+  g.setTransform(DPR,0,0,DPR,0,0);
+  g.clearRect(0,0,W,H);
+  const t=Date.now()*0.001;
+  // Paper base
+  g.fillStyle='#f5f1e8'; g.fillRect(0,0,W,H);
+  // subtle paper grain
+  g.save(); g.globalAlpha=0.06; g.fillStyle='#1e293b';
+  for(let i=0;i<220;i++){
+    const x=(i*137.5)%W, y=(i*73.3 + t*2)%H;
+    g.fillRect(x,y,1,1);
+  }
+  g.restore();
+  // harbor water + sky gradient subtle
+  const skyGrad=g.createLinearGradient(0,0,0,300);
+  skyGrad.addColorStop(0,'#e8eef6'); skyGrad.addColorStop(1,'#ede8dc');
+  g.fillStyle=skyGrad; g.fillRect(0,0,W,310);
+  // distant harbor silhouette (very light)
+  g.save(); g.globalAlpha=0.12; g.fillStyle='#1e293b';
+  // horizon line already but add some buildings/cranes silhouettes
+  g.fillRect(0, 368, W, 1.2);
+  // fake distant cranes as faint shapes
+  g.globalAlpha=0.07;
+  g.fillRect(520, 312, 6, 56);
+  g.beginPath(); g.moveTo(520,312); g.lineTo(580,312); g.lineTo(576,318); g.lineTo(524,318); g.closePath(); g.fill();
+  g.fillRect(680, 302, 5, 66);
+  g.beginPath(); g.moveTo(680,302); g.lineTo(735,302); g.lineTo(732,308); g.lineTo(683,308); g.closePath(); g.fill();
+  g.restore();
+  // board border inside paper (charcoal frame)
+  g.strokeStyle='#e2d9c7'; g.lineWidth=1; g.strokeRect(12,62,W-24,H-74);
+  // Inner paper shadow
+  g.strokeStyle='rgba(30,41,59,0.06)'; g.lineWidth=8; g.strokeRect(12,62,W-24,H-74);
+  // Port reference traits (faint, affected by brume)
+  const po=currentPort();
+  const refAlpha=Math.max(0.08, 0.52 - brume*0.68);
+  for(let i=0;i<po.traits.length;i++){
+    const tr=po.traits[i];
+    const isDone=i < playerTraits.length;
+    const isCurrent=i===curTrait && !finishedPort;
+    if(isDone) continue; // already fixed, ghost hidden
+    g.save();
+    g.globalAlpha=isCurrent? refAlpha : refAlpha*0.55;
+    g.strokeStyle=isCurrent?'#475569':'#64748b';
+    g.lineWidth=isCurrent?1.4:1;
+    if(isCurrent) g.setLineDash([8,7]); else g.setLineDash([5,9]);
+    g.lineCap='round';
+    g.beginPath(); g.moveTo(tr.x1,tr.y1); g.lineTo(tr.x2,tr.y2); g.stroke();
+    g.setLineDash([]);
+    // endpoints small circles
+    g.fillStyle=isCurrent?'#475569':'#94a3b8'; g.globalAlpha=isCurrent?0.5:0.32;
+    g.beginPath(); g.arc(tr.x1,tr.y1,3,0,Math.PI*2); g.fill();
+    g.beginPath(); g.arc(tr.x2,tr.y2,3,0,Math.PI*2); g.fill();
+    // label
+    if(isCurrent){
+      g.globalAlpha=0.72; g.fillStyle='#1e293b'; g.font='700 9px ui-sans-system'; g.textAlign='center';
+      const mx=(tr.x1+tr.x2)/2, my=(tr.y1+tr.y2)/2 -14;
+      g.fillText(tr.label.toUpperCase(), mx, my);
+      g.textAlign='left';
+    }
+    g.restore();
+  }
+  // Player fixed traits (charcoal strong)
+  for(let i=0;i<playerTraits.length;i++){
+    const pt=playerTraits[i];
+    const tgt=po.traits[i];
+    // target hint faint behind for comparison
+    g.save(); g.globalAlpha=0.14; g.strokeStyle='#94a3b8'; g.lineWidth=2; g.setLineDash([4,6]);
+    g.beginPath(); g.moveTo(tgt.x1,tgt.y1); g.lineTo(tgt.x2,tgt.y2); g.stroke(); g.setLineDash([]); g.restore();
+    // player trait charcoal textured
+    drawCharcoalLine(pt.x1,pt.y1,pt.x2,pt.y2, pt.score, false);
+    // score badge at mid
+    const mx=(pt.x1+pt.x2)/2, my=(pt.y1+pt.y2)/2;
+    g.save();
+    const col= pt.score>=72?'#166534': pt.score>=52?'#92400e':'#991b1b';
+    const bg= pt.score>=72?'#dcfce7': pt.score>=52?'#fef3c7':'#fee2e2';
+    g.fillStyle=bg; g.strokeStyle=col; g.lineWidth=1; g.globalAlpha=0.96;
+    const txt=pt.score+'%';
+    g.font='800 10px ui-sans-system'; const tw=g.measureText(txt).width;
+    roundRect(g, mx - tw/2 -6, my -20, tw+12, 16, 8); g.fill(); g.stroke();
+    g.fillStyle=col; g.textAlign='center'; g.fillText(txt, mx, my -9); g.textAlign='left';
+    g.restore();
+  }
+  // Current preview line while drawing (mesure angle)
+  if(drawing && startPt && curPt){
+    const tgt=po.traits[curTrait];
+    drawCharcoalLine(startPt.x,startPt.y,curPt.x,curPt.y, null, true);
+    // angle measure
+    if(tgt){
+      const pAng=Math.atan2(curPt.y-startPt.y, curPt.x-startPt.x)*180/Math.PI;
+      const tAng=Math.atan2(tgt.y2-tgt.y1, tgt.x2-tgt.x1)*180/Math.PI;
+      let diff=Math.abs(pAng-tAng); diff=Math.abs(Math.atan2(Math.sin(diff*Math.PI/180), Math.cos(diff*Math.PI/180))*180/Math.PI);
+      if(diff>90) diff=180-diff;
+      const mx=(startPt.x+curPt.x)/2, my=(startPt.y+curPt.y)/2;
+      // protractor arc at start
+      g.save();
+      g.strokeStyle='rgba(30,41,59,0.55)'; g.lineWidth=1; g.globalAlpha=0.9;
+      g.beginPath(); g.arc(startPt.x, startPt.y, 22, tAng*Math.PI/180, pAng*Math.PI/180, diff>0? false:true); // simpler just draw arc between
+      // To ensure arc direction correct, draw small arc centered at start with radius 18 spanning between two angles the short way
+      // Instead draw two rays and an arc indicator
+      g.restore();
+      g.save();
+      // rays
+      g.strokeStyle='rgba(100,116,139,0.55)'; g.lineWidth=1; g.setLineDash([3,4]);
+      g.beginPath(); g.moveTo(startPt.x,startPt.y); g.lineTo(startPt.x+Math.cos(tAng*Math.PI/180)*26, startPt.y+Math.sin(tAng*Math.PI/180)*26); g.stroke();
+      g.strokeStyle='rgba(30,41,59,0.9)'; g.setLineDash([]);
+      g.beginPath(); g.moveTo(startPt.x,startPt.y); g.lineTo(curPt.x,curPt.y); g.stroke();
+      // angle text
+      g.fillStyle='#0f172a'; g.font='800 11px ui-sans-system'; g.textAlign='center';
+      const label = Math.round(diff)+'°' + (dragScorePreview? ' · '+dragScorePreview.score+'%' : '');
+      const bgW=g.measureText(label).width+12;
+      g.fillStyle='#f5f1e8'; g.strokeStyle='#e2d9c7'; g.globalAlpha=0.96;
+      roundRect(g, mx - bgW/2, my -28, bgW, 16, 8); g.fill(); g.stroke();
+      g.fillStyle='#1e293b'; g.fillText(label, mx, my -17);
+      g.textAlign='left';
+      g.restore();
+      // length hint
+      const curLen=Math.hypot(curPt.x-startPt.x, curPt.y-startPt.y);
+      const tgtLen=Math.hypot(tgt.x2-tgt.x1, tgt.y2-tgt.y1);
+      const pct=Math.round(curLen/tgtLen*100);
+      g.save(); g.fillStyle='#64748b'; g.font='700 9px ui-sans-system'; g.textAlign='center';
+      g.fillText(pct+'% longueur', (startPt.x+curPt.x)/2, (startPt.y+curPt.y)/2 +18);
+      g.restore();
+    }
+  } else if(!drawing && curTrait<3 && !finishedPort){
+    // hint: "trace trait N" pulsing dot at start
+    const tgt=po.traits[curTrait];
+    g.save(); g.globalAlpha=0.55+Math.sin(t*2.2)*0.18;
+    g.fillStyle='#1e293b'; g.beginPath(); g.arc(tgt.x1,tgt.y1,6,0,Math.PI*2); g.fill();
+    g.fillStyle='#f5f1e8'; g.beginPath(); g.arc(tgt.x1,tgt.y1,2.2,0,Math.PI*2); g.fill();
+    g.restore();
+  }
+  // estompe particles (charcoal dust)
+  for(const p of estompeParticles){
+    g.save(); g.globalAlpha=p.a*p.life*0.7; g.fillStyle='#1e293b';
+    g.beginPath(); g.arc(p.x,p.y,p.r,0,Math.PI*2); g.fill(); g.restore();
+  }
+  // bursts
+  for(const b of bursts){
+    g.save(); g.globalAlpha=Math.max(0,b.life)*0.85; g.fillStyle=b.col||'#c9a86a'; g.shadowColor=b.col||'#c9a86a'; g.shadowBlur=6;
+    g.beginPath(); g.arc(b.x,b.y,b.r,0,Math.PI*2); g.fill(); g.shadowBlur=0; g.restore();
+  }
+  // brume overlay (fog)
+  if(brume>0.02){
+    g.save();
+    // gradient fog from top + overall
+    const fg=g.createLinearGradient(0,62,0,H);
+    fg.addColorStop(0, `rgba(148,163,184,${brume*0.42})`);
+    fg.addColorStop(0.45, `rgba(148,163,184,${brume*0.22})`);
+    fg.addColorStop(1, `rgba(226,232,240,${brume*0.10})`);
+    g.fillStyle=fg; g.fillRect(12,62,W-24,H-74);
+    // drifting bands
+    g.globalAlpha=brume*0.18;
+    g.fillStyle='#f1f5f9';
+    for(let i=0;i<3;i++){
+      const y= 120 + i*90 + Math.sin(t*0.22 + i)*12;
+      const xOff=Math.sin(t*0.15 + i*1.3)*18;
+      g.fillRect(12+xOff, y, W-24 - xOff*2, 18);
+    }
+    g.restore();
+    // brume vignette text when high
+    if(brume>0.5){
+      g.save(); g.fillStyle='#0f172a'; g.font='700 10px ui-sans-system'; g.textAlign='center'; g.globalAlpha=(brume-0.5)/0.22 *0.55;
+      g.fillText('la brume s’épaissit — fixe avant qu’elle n’efface', W/2, 82);
+      g.restore();
+    }
+  }
+  // paper edge charcoal dust border
+  g.strokeStyle='rgba(30,41,59,0.08)'; g.lineWidth=1; g.strokeRect(12.5,62.5,W-25,H-75);
+}
+
+function drawCharcoalLine(x1,y1,x2,y2,score,isPreview){
+  const dx=x2-x1, dy=y2-y1, len=Math.hypot(dx,dy);
+  const ang=Math.atan2(dy,dx);
+  g.save();
+  g.lineCap='round'; g.lineJoin='round';
+  if(isPreview){
+    g.strokeStyle='#0f172a'; g.lineWidth=2.2; g.globalAlpha=0.92; g.setLineDash([6,5]);
+    g.beginPath(); g.moveTo(x1,y1); g.lineTo(x2,y2); g.stroke(); g.setLineDash([]);
+    // charcoal texture second pass slightly offset
+    g.globalAlpha=0.22; g.lineWidth=4; g.beginPath(); g.moveTo(x1+0.6,y1+0.6); g.lineTo(x2+0.6,y2+0.6); g.stroke();
+  } else {
+    // strong charcoal with texture
+    let col='#0f172a'; let w=2.6;
+    if(score!=null){
+      if(score>=72) { col='#0f172a'; w=2.8; }
+      else if(score>=52) { col='#1e293b'; w=2.5; }
+      else { col='#334155'; w=2.2; }
+    }
+    // shadow/dust
+    g.strokeStyle='rgba(15,23,42,0.09)'; g.lineWidth=w+3; g.globalAlpha=0.9;
+    g.beginPath(); g.moveTo(x1,y1); g.lineTo(x2,y2); g.stroke();
+    // main
+    g.strokeStyle=col; g.lineWidth=w; g.globalAlpha=0.96;
+    g.beginPath(); g.moveTo(x1,y1); g.lineTo(x2,y2); g.stroke();
+    // grain second stroke slightly wobbly for charcoal feel
+    g.strokeStyle=col; g.lineWidth=1.1; g.globalAlpha=0.42;
+    g.beginPath();
+    const steps=8;
+    for(let i=0;i<=steps;i++){
+      const tt=i/steps;
+      const x=x1+dx*tt + Math.sin(tt*Math.PI*2 + len*0.02)*0.9;
+      const y=y1+dy*tt + Math.cos(tt*Math.PI*2 + len*0.02)*0.9;
+      if(i===0) g.moveTo(x,y); else g.lineTo(x,y);
+    }
+    g.stroke();
+    // endpoints smudge
+    g.fillStyle=col; g.globalAlpha=0.95;
+    g.beginPath(); g.arc(x1,y1,1.9,0,Math.PI*2); g.fill();
+    g.beginPath(); g.arc(x2,y2,1.9,0,Math.PI*2); g.fill();
+  }
+  g.restore();
+}
+function roundRect(ctx,x,y,w,h,r){ r=Math.min(r,w/2,h/2); ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+
+// Overlays
+function show(html){ overlay.innerHTML=html; overlay.style.pointerEvents='auto'; paused=true; }
+function hideOverlay(){ overlay.innerHTML=''; overlay.style.pointerEvents='none'; paused=false; lastT=performance.now(); }
+function showIntro(){
+  show(`<div class="card" role="dialog" aria-label="Bienvenue">
+    <div class="badge">✏️ fusain prêt</div>
+    <h2>Le port s'efface — trois traits.</h2>
+    <p>Au crépuscule, chaque port n'est qu'un fantôme de trois traits.<br><b style="color:#0f172a">Estompe</b> en traçant, <b>mesure</b> l'angle affiché, <b>fixe</b> en relâchant.</p>
+    <p style="font-size:11px;color:#64748b;margin-top:8px">La brume monte en 72&nbsp;s. Trace juste : angle, longueur et position comptent. 5 ports, du plus simple au crépuscule complet.</p>
+    <div class="row">
+      <button class="btn primary" id="btnGo">Prendre le fusain</button>
+      <button class="btn" id="btnHow">Détails</button>
+    </div>
+    <div class="hint">Sauvegarde : ${caps.progression?'compte Atlas':'mémoire locale'} · 3 traits × 5 ports</div>
+  </div>`);
+  $('btnGo')?.addEventListener('click', ()=>{ SAVE.seenIntro=true; saveSave(SAVE); hideOverlay(); toast('Fusain en main — trace le trait 1 ✏️'); });
+  $('btnHow')?.addEventListener('click', showHelp);
+}
+function showHelp(){
+  show(`<div class="card" role="dialog" aria-label="Aide">
+    <div class="badge">✦ estompe · mesure · fixe</div>
+    <h2>Comment croquer ?</h2>
+    <div style="text-align:left;font-size:12px;color:#1e293b;line-height:1.55;margin:8px 0">
+      <b style="color:#0f172a">Estompe :</b> clique-glisse pour tracer. La poussière de fusain suit ton geste.<br>
+      <b>Mesure :</b> l’angle affiché au centre compare ton trait au fantôme (vise &lt; 8°). La longueur s’affiche aussi.<br>
+      <b>Fixe :</b> relâche pour figer. Score par trait : 72%+ parfait, 52%+ correct.<br>
+      <b>Brume :</b> le fantôme s’efface avec la brume (72 s). Fixe avant qu’il ne disparaisse.<br>
+      <b>Raccourcis :</b> <kbd>R</kbd> efface le dernier trait (ou recommence), <kbd>H</kbd> collection, <kbd>1-5</kbd> port, <kbd>M</kbd> son.
+    </div>
+    <div class="row">
+      <button class="btn primary" id="btnOk">Compris</button>
+      <button class="btn" id="btnHerb2">Collection</button>
+    </div>
+  </div>`);
+  $('btnOk')?.addEventListener('click', hideOverlay);
+  $('btnHerb2')?.addEventListener('click', ()=>{ hideOverlay(); openHerbier(); });
+}
+function showPortResult(avg, validated){
+  const done=SAVE.levels.filter(v=>v===1).length;
+  const isLast = done===5 && port===5 && validated;
+  const next = port<5 ? PORTS[port] : null;
+  const scoresHtml=playerTraits.map((t,i)=> `<span style="display:inline-flex;align-items:center;gap:4px;padding:3px 7px;border-radius:999px;background:${t.score>=72?'#dcfce7':t.score>=52?'#fef3c7':'#fee2e2'};border:1px solid ${t.score>=72?'#16a34a':t.score>=52?'#d97706':'#dc2626'};color:${t.score>=72?'#166534':t.score>=52?'#92400e':'#991b1b'};font-size:11px;font-weight:800">trait ${i+1} ${t.score}%</span>`).join(' ');
+  show(`<div class="card" role="dialog" aria-label="Croquis terminé">
+    <div class="badge">${validated?'✦ croquis fixé':'✦ brume épaisse'}</div>
+    <h2 style="color:#0f172a">${currentPort().name} — ${validated?'croqué':'à reprendre'}</h2>
+    <p>Moyenne <b style="color:${validated?'#0f172a':'#991b1b'}">${avg}%</b> · brume ${Math.round(brume*100)}%<br><span style="font-size:11px">${avg>=52?'À partir de 52% le croquis tient la brume.': 'Sous 52% la brume l’emporte — retrace plus juste.'}</span></p>
+    <div style="margin:8px auto 0;display:flex;gap:6px;justify-content:center;flex-wrap:wrap">${scoresHtml}</div>
+    <div style="margin:8px auto 0;display:flex;gap:6px;justify-content:center">${PORTS.map((lv,i)=> `<span style="width:28px;height:28px;border-radius:50%;background:${SAVE.levels[i]?'#1e293b':'#f5f1e8'};color:${SAVE.levels[i]?'#f5f1e8':'#475569'};border:1px solid #e2d9c7;display:grid;place-items:center;font-size:11px;font-weight:800">${SAVE.levels[i]?'✓':i+1}</span>`).join('')}</div>
+    <div class="row">
+      ${validated ? (isLast ? `<button class="btn primary" id="btnRevoir">Collection</button><button class="btn" id="btnRejouer">Recommencer</button>` : `<button class="btn primary" id="btnNext">${next? 'Port suivant — '+next.name : 'Continuer'}</button><button class="btn" id="btnRetry">Reprendre</button><button class="btn" id="btnHerbWin">Collection</button>`) : `<button class="btn primary" id="btnRetry">Retracer</button><button class="btn" id="btnHerbWin">Collection</button>`}
+      ${caps.classement? `<button class="btn small" id="btnLB">Classement</button>`:''}
+      <button class="btn small ghost" id="btnShare">Partager</button>
+    </div>
+    ${isLast? `<p style="margin-top:10px;color:#0f172a;font-weight:700">✏️ Cinq ports — le fusain a tenu contre la brume.</p>`:''}
+  </div>`);
+  if(validated) sfxGood(); else sfxBad();
+  for(let i=0;i<18;i++) bursts.push({x:W/2+(Math.random()-0.5)*180,y:H/2+(Math.random()-0.5)*60,vx:(Math.random()-0.5)*4,vy:(Math.random()-0.5)*4-0.4,life:1,r:1.6+Math.random()*1.6,col:validated?'#c9a86a':'#94a3b8'});
+  $('btnNext')?.addEventListener('click', ()=>{ if(port<5){ port++; resetPortState(); } });
+  $('btnRetry')?.addEventListener('click', ()=>{ resetPortState(); });
+  $('btnHerbWin')?.addEventListener('click', ()=>{ hideOverlay(); openHerbier(); });
+  $('btnRevoir')?.addEventListener('click', ()=>{ hideOverlay(); openHerbier(); });
+  $('btnRejouer')?.addEventListener('click', ()=>{ SAVE.levels=[0,0,0,0,0]; SAVE.bestScores=[0,0,0,0,0]; saveSave(SAVE); port=1; resetPortState(); hideOverlay(); });
+  $('btnShare')?.addEventListener('click', async ()=>{
+    const txt=`Le Croquis au Fusain du Port — ${SAVE.levels.filter(v=>v===1).length}/5 ports, ${avg}% au ${currentPort().name} ✏️`;
+    try{ if(navigator.share) await navigator.share({title:document.title, text:txt, url:location.href}); else await navigator.clipboard.writeText(txt+' '+location.href); toast('Lien copié'); }catch{ toast(txt); }
+  });
+  $('btnLB')?.addEventListener('click', async ()=>{
+    if(!atlas || !caps.classement) return toast('Classement hors ligne');
+    try{ const lb=await atlas.classement(20); const lines=(lb?.entrees||lb?.entries||[]).map((e,i)=> `${i+1}. ${e.pseudo||e.name||'—'} — ${e.score} ${lb.unite||'croquis'}`).join('\n'); alert('Classement — '+(lb?.titre||'Croquis réussis')+'\n'+(lines||'Pas encore de scores')); }catch{ toast('Classement indisponible'); }
+  });
+}
+function showFinal(){
+  show(`<div class="card" role="dialog" aria-label="Cinq ports">
+    <div class="badge">✏️ cinq ports fixés</div>
+    <h2>Le port demeure</h2>
+    <p>Cinq croquis contre la brume. Le fusain a tenu.</p>
+    <div style="margin:8px auto 0;display:flex;gap:6px;justify-content:center">${PORTS.map((lv,i)=> `<span style="width:28px;height:28px;border-radius:50%;background:#1e293b;color:#f5f1e8;border:1px solid #e2d9c7;display:grid;place-items:center;font-size:11px;font-weight:800">✓</span>`).join('')}</div>
+    <div class="row"><button class="btn primary" id="btnCloseFinal">Collection</button></div>
+  </div>`);
+  $('btnCloseFinal')?.addEventListener('click', ()=>{ hideOverlay(); openHerbier(); });
+}
+function openHerbier(){
+  const grid=$('herbGrid'); grid.innerHTML='';
+  PORTS.forEach((po,i)=>{
+    const done=SAVE.levels[i]===1;
+    const sc=SAVE.bestScores[i]||0;
+    const d=document.createElement('div'); d.className='tile'+(done?' done':'');
+    d.innerHTML=`
+      <div class="thumb">
+        <div style="font-size:26px">${done?'✏️':'○'}</div>
+        <span style="position:absolute;right:8px;top:8px;background:${done?'#1e293b':'#f5f1e8'};color:${done?'#f5f1e8':'#475569'};border:1px solid #e2d9c7;font-size:10px;font-weight:800;padding:2px 6px;border-radius:999px">${done? sc+'%':'à faire'}</span>
+      </div>
+      <div class="tag">Port ${i+1}</div>
+      <h4>${po.name}</h4>
+      <p>${po.desc}</p>
+      <div style="font-size:10px;color:#475569;margin-top:4px">3 traits · ${done? 'meilleur '+sc+'%':'brume 72s'}</div>
+      <button class="btn small" data-go="${i+1}" style="margin-top:8px">${done?'Rejouer':'Croquer'}</button>
+    `;
+    grid.appendChild(d);
+  });
+  grid.querySelectorAll('[data-go]').forEach(b=>{
+    b.addEventListener('click', ()=>{ port=parseInt(b.getAttribute('data-go'),10); resetPortState(); closeHerbier(); toast(`Port ${port} — ${PORTS[port-1].name}`); });
+  });
+  $('herbier').classList.add('open'); $('herbier').setAttribute('aria-hidden','false'); paused=true;
+}
+function closeHerbier(){ $('herbier').classList.remove('open'); $('herbier').setAttribute('aria-hidden','true'); paused=false; lastT=performance.now(); }
+function toggleHerbier(){ if($('herbier').classList.contains('open')) closeHerbier(); else openHerbier(); }
+
+// Controls
+$('btnHerbier').addEventListener('click', toggleHerbier);
+$('btnHelp').addEventListener('click', showHelp);
+$('btnCloseHerbier').addEventListener('click', closeHerbier);
+$('herbier').addEventListener('click', e=>{ if(e.target===$('herbier')) closeHerbier(); });
+$('btnMute').addEventListener('click', toggleMute);
+function toggleMute(){ muted=!muted; $('btnMute').textContent=muted?'🔇':'🔊'; try{ localStorage.setItem('charcoal-mute', muted?'1':'0'); }catch{} if(!muted) ensureAC(); toast(muted?'Son coupé':'Son activé'); }
+$('btnReset').addEventListener('click', ()=>{ resetPortState(); toast('Port recommencé'); });
+$('btnExport').addEventListener('click', async ()=>{ const s=JSON.stringify(SAVE,null,2); try{ await navigator.clipboard.writeText(s); toast('Sauvegarde copiée'); }catch{ prompt('Sauvegarde:', s); } });
+$('btnClear').addEventListener('click', ()=>{ if(!confirm('Effacer progression ?')) return; SAVE=defaultSave(); saveSave(SAVE); port=1; resetPortState(); updateHeader(); closeHerbier(); toast('Progression effacée'); });
+
+// Resize
+function resize(){ DPR=Math.min(2, window.devicePixelRatio||1); c.width=900*DPR; c.height=580*DPR; c.style.width='100%'; c.style.height='100%'; }
+window.addEventListener('resize', resize); resize();
+
+// Main loop
+function loop(ts){
+  if(!lastT) lastT=ts;
+  const dt=Math.min(0.033, (ts-lastT)/1000); lastT=ts;
+  update(dt); draw(); requestAnimationFrame(loop);
+}
+(function init(){
+  resetPortState();
+  const done=SAVE.levels.filter(v=>v===1).length;
+  port = Math.min(5, Math.max(1, (SAVE.levels.findIndex(v=>v===0)+1)||1));
+  if(done===5) port=5;
+  resetPortState();
+  updateHeader();
+  try{ const u=new URL(location.href); const q=u.searchParams.get('port'); if(q){ const n=parseInt(q,10); if(n>=1&&n<=5){ port=n; resetPortState(); } } if(u.searchParams.get('collection')==='1') setTimeout(openHerbier,300); }catch{}
+  c.tabIndex=0; requestAnimationFrame(loop);
+  setInterval(()=>{ saveSave(SAVE); }, 2200);
+  document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState==='hidden'){ saveSave(SAVE); } });
+  setTimeout(()=>{ if(readAtlas()){ try{ const d=atlas.charger(); if(d && Array.isArray(d.levels) && d.levels.join(',')!== SAVE.levels.join(',')){ SAVE={...SAVE,...d}; if(!SAVE.bestScores) SAVE.bestScores=[0,0,0,0,0]; updateHeader(); toast('Progression du compte chargée ✏️'); } }catch{} } }, 900);
+})();
+try{ if(caps.progression) saveInfo.textContent='progression · compte Atlas'; }catch{}
+window.__charcoal={ get SAVE(){return SAVE}, PORTS };
+})();
+</script>
+</body>
+</html>

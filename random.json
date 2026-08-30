@@ -1,0 +1,10 @@
+{
+  "titre": "Le Croquis au Fusain du Port",
+  "description": "Au crépuscule, le port se dessine en trois traits. Estompe, mesure et fixe le fusain avant que la brume n'efface tout.",
+  "emoji": "✏️",
+  "couleur": "#1e293b",
+  "capacites": {
+    "progression": true,
+    "classement": { "sens": "desc", "unite": "croquis", "titre": "Croquis réussis" }
+  }
+}
